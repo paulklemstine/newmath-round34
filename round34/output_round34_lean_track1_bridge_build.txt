@@ -1,0 +1,166 @@
+⚠ [8712/8732] Replayed Prove2meBridge.FractionalTorusHeatTrace
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:81:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:219:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:220:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:230:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:297:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8713/8732] Replayed Definitions.Def_RPLib_S3_DWSTateQ1
+warning: Definitions/Def_RPLib_S3_DWSTateQ1.lean:176:10: This simp argument is unused:
+  im_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [re_add, re_mul, im_mul, re_sub, im_sub, re_intCast, im_intCast, re_neg, im_neg, Int.cast_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Definitions/Def_RPLib_S3_DWSTateQ1.lean:178:19: This simp argument is unused:
+  re_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [re_mul, im_mul, re_sub, im_sub, re_intCast, im_intCast, re_neg, im_neg, im_add, Int.cast_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8714/8732] Replayed Definitions.Def_RPLib_S3_HurwitzA
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:142:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:335:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:370:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:429:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:439:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:455:19: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:457:19: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:578:71: This simp argument is unused:
+  Finset.mem_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Set.mem_image, SetLike.mem_coe, mem_stabilizer_iff_act]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8717/8732] Replayed Definitions.Def_RPLib_S3_DWSTateQ3
+warning: Definitions/Def_RPLib_S3_DWSTateQ3.lean:41:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8718/8732] Replayed Definitions.Def_RPLib_S3_DWSTateQ4
+warning: Definitions/Def_RPLib_S3_DWSTateQ4.lean:116:57: This simp argument is unused:
+  Int.cast_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [im_sub, im_intCast_mul, im_intCast, hm, hz0im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Definitions/Def_RPLib_S3_DWSTateQ4.lean:144:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Definitions/Def_RPLib_S3_DWSTateQ4.lean:263:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8719/8732] Replayed Definitions.Def_RPLib_S3_DWSTateQ5
+warning: Definitions/Def_RPLib_S3_DWSTateQ5.lean:201:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [8728/8732] Replayed Prove2meBridge.AffineCoboundaryInvariance
+info: Prove2meBridge/AffineCoboundaryInvariance.lean:229:2: Try this:
+  [apply] abel_nf
+⚠ [8729/8732] Built Prove2meBridge.NewmathLinks (46s)
+warning: Prove2meBridge/NewmathLinks.lean:88:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8730/8732] Built Prove2meBridge.Basic (18s)
+✔ [8731/8732] Built Prove2meBridge (20s)
+Build completed successfully (8732 jobs).

@@ -1,0 +1,346 @@
+==============================================================================
+ROUND 34 / TRACK 4 -- FAURE BAND RANDOM-MATRIX LEVEL STATISTICS (H4A)
+                      & AFFINE SL2(Z) semidirect Z^2 GAPS p=17,19 (H4B)
+==============================================================================
+Script: experiments/pythagorean_zeta_round34_faure_rmt.py
+Command: python3 pythagorean_zeta_round34_faure_rmt.py > output_round34_faure_rmt.txt
+Read-only outside ~/newmath; ~/lean and ~/newmath/lean untouched.
+Date: 2027-01-01. Python 3.12.3, numpy 2.5.2, workers=12 (BLAS threads=1).
+
+Definitions:
+  delta(W_no_run)=0.3980730046629834  delta(W_AC)=0.8289509286538316
+  leading vertical band = { s : 0.25 <= Re(s) <= delta(W), 0 <= Im(s) <= T }
+    (Round-32 protocol strip; T=100 for the atlas, bounded T=150 extensions).
+  <r> = E[min(delta_n,delta_{n+1})/max(delta_n,delta_{n+1})] on unfolded gaps.
+  Benchmarks: Poisson 2*ln(2)-1 = 0.386294361120, GOE 0.5307, GUE 0.5996.
+
+==============================================================================
+SECTION 0. BENCHMARK VERIFICATION (Poisson / GOE / GUE <r> and P(s))
+==============================================================================
+Poisson exact <r> = 2*ln(2)-1 = 0.386294361120; MC check = 0.386056 +/- 0.000442 (n_r=399999).
+GOE large-N (50x50) MC <r> = 0.529141 +/- 0.000878 (n_r=83962); reference 0.5307.
+GUE large-N (40x40) MC <r> = 0.600437 +/- 0.001292 (n_r=31896); reference 0.5996.
+2x2 Wigner surmise (NOT the exact large-N ensemble) gives <r> = 0.570796 (GOE), 0.636620 (GUE); the directive benchmarks 0.5307/0.5996 are the large-N values.
+Benchmark 2x2/finite-sample check runtime: 0.9 s.
+
+==============================================================================
+SECTION 1. H4A -- RANDOM-MATRIX LEVEL STATISTICS OF FAURE BANDS
+==============================================================================
+Round-32 atlas W_no_run: 17 accepted unique roots in leading band (Re in [0.25, 0.398073], Im<=100);
+  positive-Im heights: 16; real (Im~0) roots: 1.
+Round-32 atlas W_AC: 50 accepted unique roots in leading band (Re in [0.25, 0.828951], Im<=100);
+  positive-Im heights: 48; real (Im~0) roots: 2.
+
+1B. Bounded T<=150 extensions (stabilized roots are kept only if cross-N agreement <1e-6 and residual <=1e-6):
+  W_no_run direct scan: N=128, Re in [0.2000,0.4000] step 0.0025 (81 values),
+    Im in [0.00,150.00] step 0.0625 (2401 values), total 194481 points; threshold 0.50.
+  Scan finished in 625.2 s; 0 NaN, 173 grid local minima, 173 unique seeds.
+  N=128 Newton: 173 seeds -> 170 converged unique roots with residual<=1e-06.
+  N=160 cross-check: 170 roots stable (|s128-s160|<1e-06, residual<=1e-06);
+    Re in [0.25,delta]: 38 roots; Re in [0.20,delta]: 82 roots; Im range [-0.0000, 149.7491].
+  Extension runtime: 631.8 s.
+  W_AC: 217 N=64 candidates in round31_weyl_resonances.json (149 inside strip) -> 203 unique N=64 seeds.
+  N=128 refinement: 187 converged unique roots (residual<=1e-06).
+  N=160 cross-check: 187 roots stable (|s128-s160|<1e-06, residual<=1e-06);
+  Im range [-0.0000, 100.0967]; Re range [0.0655, 0.8290].
+  Extension runtime: 2538.5 s.
+
+1C. Stabilized level counts (positive Im only for RMT):
+  W_no_run  atlas T<=100, Re>=0.25: 17 heights -> 16 level(s) at Im>0
+  W_no_run  extension T<=150, Re>=0.25: 38 roots -> 37 at Im>0
+  W_no_run  extension T<=150, Re>=0.20 (extended band): 82 roots -> 81 at Im>0
+  W_AC      atlas T<=100, Re>=0.25: 50 heights -> 48 level(s) at Im>0
+  W_AC      extension T<=100 (N=128/160), Re>=0.25: 139 roots -> 137 at Im>0
+
+------------------------------------------------------------------------------
+RMT SET: W_no_run_atlas_T100_band -- 16 positive heights
+  Primary unfolding: power-law N(t)=C t^beta fit to log(rank) vs log(t)
+    beta=0.977975467  C=0.250228895  raw_mean_spacing=0.891841250
+  <r> = 0.560125678  bootstrap 95% CI [0.443978100, 0.685409506]  SE=0.062083606  (n_r=14, B=10000)
+    | compared to | benchmark | diff | z(boot SE) | inside 95%% CI |
+    | Poisson  | 0.386294 | +0.173831 | +2.800 | False |
+    | GOE      | 0.530700 | +0.029426 | +0.474 | True |
+    | GUE      | 0.599600 | -0.039474 | -0.636 | True |
+  Spacings: n=15 mean=1.000000 sd=0.631468 CV=0.631468 min=0.412683 max=2.363367 median=0.877521
+  KS distances: Poisson=0.271461  GOE_largeN=0.284656  GUE_largeN=0.358738  GOE_Wigner2x2=0.292555  GUE_Wigner2x2=0.358452
+  P(s) histogram (bin 0.25; obs density vs Poisson/GOE-Wigner/GUE-Wigner):
+    [0.00,0.25): n= 0  obs=0.0000  Pois=0.8825  GOE=0.1940  GUE=0.0497
+    [0.25,0.50): n= 7  obs=1.8667  Pois=0.6873  GOE=0.5275  GUE=0.3812
+    [0.50,0.75): n= 0  obs=0.0000  Pois=0.5353  GOE=0.7224  GUE=0.7702
+    [0.75,1.00): n= 2  obs=0.5333  Pois=0.4169  GOE=0.7533  GUE=0.9365
+    [1.00,1.25): n= 0  obs=0.0000  Pois=0.3247  GOE=0.6540  GUE=0.8191
+    [1.25,1.50): n= 3  obs=0.8000  Pois=0.2528  GOE=0.4893  GUE=0.5521
+    [1.50,1.75): n= 0  obs=0.0000  Pois=0.1969  GOE=0.3208  GUE=0.2968
+    [1.75,2.00): n= 2  obs=0.5333  Pois=0.1534  GOE=0.1862  GUE=0.1297
+    [2.00,2.25): n= 0  obs=0.0000  Pois=0.1194  GOE=0.0962  GUE=0.0466
+    [2.25,2.50): n= 1  obs=0.2667  Pois=0.0930  GOE=0.0444  GUE=0.0139
+    [2.50,2.75): n= 0  obs=0.0000  Pois=0.0724  GOE=0.0184  GUE=0.0035
+    [2.75,3.00): n= 0  obs=0.0000  Pois=0.0564  GOE=0.0068  GUE=0.0007
+  Sensitivity unfolding linear  : <r>=0.559021624 CI [0.443736000, 0.683329966]  KS(Pois/GOE/GUE)=0.274986/0.281811/0.356472
+  Sensitivity unfolding logpoly2: <r>=0.560413591 CI [0.444064276, 0.684069719]  KS(Pois/GOE/GUE)=0.255118/0.265468/0.341274
+
+------------------------------------------------------------------------------
+RMT SET: W_no_run_T150_band -- 37 positive heights
+  Primary unfolding: power-law N(t)=C t^beta fit to log(rank) vs log(t)
+    beta=1.032330631  C=0.215196181  raw_mean_spacing=1.003966064
+  <r> = 0.558580414  bootstrap 95% CI [0.482143488, 0.638129544]  SE=0.039872948  (n_r=35, B=10000)
+    | compared to | benchmark | diff | z(boot SE) | inside 95%% CI |
+    | Poisson  | 0.386294 | +0.172286 | +4.321 | False |
+    | GOE      | 0.530700 | +0.027880 | +0.699 | True |
+    | GUE      | 0.599600 | -0.041020 | -1.029 | True |
+  Spacings: n=36 mean=1.000000 sd=0.610670 CV=0.610670 min=0.327762 max=2.471702 median=0.802437
+  KS distances: Poisson=0.254867  GOE_largeN=0.181668  GUE_largeN=0.255630  GOE_Wigner2x2=0.189507  GUE_Wigner2x2=0.255158
+  P(s) histogram (bin 0.25; obs density vs Poisson/GOE-Wigner/GUE-Wigner):
+    [0.00,0.25): n= 0  obs=0.0000  Pois=0.8825  GOE=0.1940  GUE=0.0497
+    [0.25,0.50): n=13  obs=1.4444  Pois=0.6873  GOE=0.5275  GUE=0.3812
+    [0.50,0.75): n= 5  obs=0.5556  Pois=0.5353  GOE=0.7224  GUE=0.7702
+    [0.75,1.00): n= 3  obs=0.3333  Pois=0.4169  GOE=0.7533  GUE=0.9365
+    [1.00,1.25): n= 2  obs=0.2222  Pois=0.3247  GOE=0.6540  GUE=0.8191
+    [1.25,1.50): n= 5  obs=0.5556  Pois=0.2528  GOE=0.4893  GUE=0.5521
+    [1.50,1.75): n= 1  obs=0.1111  Pois=0.1969  GOE=0.3208  GUE=0.2968
+    [1.75,2.00): n= 5  obs=0.5556  Pois=0.1534  GOE=0.1862  GUE=0.1297
+    [2.00,2.25): n= 0  obs=0.0000  Pois=0.1194  GOE=0.0962  GUE=0.0466
+    [2.25,2.50): n= 2  obs=0.2222  Pois=0.0930  GOE=0.0444  GUE=0.0139
+    [2.50,2.75): n= 0  obs=0.0000  Pois=0.0724  GOE=0.0184  GUE=0.0035
+    [2.75,3.00): n= 0  obs=0.0000  Pois=0.0564  GOE=0.0068  GUE=0.0007
+  Sensitivity unfolding linear  : <r>=0.559359159 CI [0.482820026, 0.639175481]  KS(Pois/GOE/GUE)=0.256312/0.178557/0.252820
+  Sensitivity unfolding logpoly2: <r>=0.557961542 CI [0.481917310, 0.637103950]  KS(Pois/GOE/GUE)=0.262948/0.182697/0.256385
+
+------------------------------------------------------------------------------
+RMT SET: W_no_run_T150_extended_Re0.20 -- 81 positive heights
+  Primary unfolding: power-law N(t)=C t^beta fit to log(rank) vs log(t)
+    beta=1.250236492  C=0.150642507  raw_mean_spacing=0.972647152
+  <r> = 0.595267843  bootstrap 95% CI [0.540903697, 0.648794409]  SE=0.027698816  (n_r=79, B=10000)
+    | compared to | benchmark | diff | z(boot SE) | inside 95%% CI |
+    | Poisson  | 0.386294 | +0.208973 | +7.544 | False |
+    | GOE      | 0.530700 | +0.064568 | +2.331 | False |
+    | GUE      | 0.599600 | -0.004332 | -0.156 | True |
+  Spacings: n=80 mean=1.000000 sd=0.501981 CV=0.501981 min=0.005254 max=3.041303 median=0.959345
+  KS distances: Poisson=0.273073  GOE_largeN=0.111831  GUE_largeN=0.096495  GOE_Wigner2x2=0.108703  GUE_Wigner2x2=0.100609
+  P(s) histogram (bin 0.25; obs density vs Poisson/GOE-Wigner/GUE-Wigner):
+    [0.00,0.25): n= 3  obs=0.1500  Pois=0.8825  GOE=0.1940  GUE=0.0497
+    [0.25,0.50): n=11  obs=0.5500  Pois=0.6873  GOE=0.5275  GUE=0.3812
+    [0.50,0.75): n= 7  obs=0.3500  Pois=0.5353  GOE=0.7224  GUE=0.7702
+    [0.75,1.00): n=22  obs=1.1000  Pois=0.4169  GOE=0.7533  GUE=0.9365
+    [1.00,1.25): n=19  obs=0.9500  Pois=0.3247  GOE=0.6540  GUE=0.8191
+    [1.25,1.50): n= 7  obs=0.3500  Pois=0.2528  GOE=0.4893  GUE=0.5521
+    [1.50,1.75): n= 3  obs=0.1500  Pois=0.1969  GOE=0.3208  GUE=0.2968
+    [1.75,2.00): n= 5  obs=0.2500  Pois=0.1534  GOE=0.1862  GUE=0.1297
+    [2.00,2.25): n= 2  obs=0.1000  Pois=0.1194  GOE=0.0962  GUE=0.0466
+    [2.25,2.50): n= 0  obs=0.0000  Pois=0.0930  GOE=0.0444  GUE=0.0139
+    [2.50,2.75): n= 0  obs=0.0000  Pois=0.0724  GOE=0.0184  GUE=0.0035
+    [2.75,3.00): n= 0  obs=0.0000  Pois=0.0564  GOE=0.0068  GUE=0.0007
+    >3.00: n=1
+  Sensitivity unfolding linear  : <r>=0.595633180 CI [0.541124358, 0.649104662]  KS(Pois/GOE/GUE)=0.266927/0.139201/0.126139
+  Sensitivity unfolding logpoly2: <r>=0.595214119 CI [0.540888285, 0.648720359]  KS(Pois/GOE/GUE)=0.268971/0.114444/0.096640
+
+------------------------------------------------------------------------------
+RMT SET: W_AC_atlas_T100_band -- 48 positive heights
+  Primary unfolding: power-law N(t)=C t^beta fit to log(rank) vs log(t)
+    beta=1.760253359  C=0.054327337  raw_mean_spacing=1.089540862
+  <r> = 0.527161616  bootstrap 95% CI [0.460337365, 0.594808653]  SE=0.034233347  (n_r=46, B=10000)
+    | compared to | benchmark | diff | z(boot SE) | inside 95%% CI |
+    | Poisson  | 0.386294 | +0.140867 | +4.115 | False |
+    | GOE      | 0.530700 | -0.003538 | -0.103 | True |
+    | GUE      | 0.599600 | -0.072438 | -2.116 | False |
+  Spacings: n=47 mean=1.000000 sd=0.736803 CV=0.736803 min=0.035754 max=3.598952 median=0.838676
+  KS distances: Poisson=0.204280  GOE_largeN=0.131969  GUE_largeN=0.181776  GOE_Wigner2x2=0.140158  GUE_Wigner2x2=0.185000
+  P(s) histogram (bin 0.25; obs density vs Poisson/GOE-Wigner/GUE-Wigner):
+    [0.00,0.25): n= 3  obs=0.2553  Pois=0.8825  GOE=0.1940  GUE=0.0497
+    [0.25,0.50): n= 6  obs=0.5106  Pois=0.6873  GOE=0.5275  GUE=0.3812
+    [0.50,0.75): n=10  obs=0.8511  Pois=0.5353  GOE=0.7224  GUE=0.7702
+    [0.75,1.00): n=11  obs=0.9362  Pois=0.4169  GOE=0.7533  GUE=0.9365
+    [1.00,1.25): n= 8  obs=0.6809  Pois=0.3247  GOE=0.6540  GUE=0.8191
+    [1.25,1.50): n= 2  obs=0.1702  Pois=0.2528  GOE=0.4893  GUE=0.5521
+    [1.50,1.75): n= 1  obs=0.0851  Pois=0.1969  GOE=0.3208  GUE=0.2968
+    [1.75,2.00): n= 2  obs=0.1702  Pois=0.1534  GOE=0.1862  GUE=0.1297
+    [2.00,2.25): n= 0  obs=0.0000  Pois=0.1194  GOE=0.0962  GUE=0.0466
+    [2.25,2.50): n= 1  obs=0.0851  Pois=0.0930  GOE=0.0444  GUE=0.0139
+    [2.50,2.75): n= 1  obs=0.0851  Pois=0.0724  GOE=0.0184  GUE=0.0035
+    [2.75,3.00): n= 0  obs=0.0000  Pois=0.0564  GOE=0.0068  GUE=0.0007
+    >3.00: n=2
+  Sensitivity unfolding linear  : <r>=0.527416527 CI [0.460537449, 0.595453206]  KS(Pois/GOE/GUE)=0.211002/0.140452/0.215944
+  Sensitivity unfolding logpoly2: <r>=0.528435497 CI [0.461753610, 0.595904142]  KS(Pois/GOE/GUE)=0.213569/0.143532/0.219757
+
+------------------------------------------------------------------------------
+RMT SET: W_AC_T100_band_N128 -- 137 positive heights
+  Primary unfolding: power-law N(t)=C t^beta fit to log(rank) vs log(t)
+    beta=1.605295041  C=0.089182835  raw_mean_spacing=1.051109515
+  <r> = 0.535990934  bootstrap 95% CI [0.496437132, 0.576296383]  SE=0.020171501  (n_r=135, B=10000)
+    | compared to | benchmark | diff | z(boot SE) | inside 95%% CI |
+    | Poisson  | 0.386294 | +0.149697 | +7.421 | False |
+    | GOE      | 0.530700 | +0.005291 | +0.262 | True |
+    | GUE      | 0.599600 | -0.063609 | -3.153 | False |
+  Spacings: n=136 mean=1.000000 sd=0.651417 CV=0.651417 min=0.030351 max=3.243975 median=0.861194
+  KS distances: Poisson=0.192586  GOE_largeN=0.070754  GUE_largeN=0.123214  GOE_Wigner2x2=0.075006  GUE_Wigner2x2=0.127427
+  P(s) histogram (bin 0.25; obs density vs Poisson/GOE-Wigner/GUE-Wigner):
+    [0.00,0.25): n= 8  obs=0.2353  Pois=0.8825  GOE=0.1940  GUE=0.0497
+    [0.25,0.50): n=22  obs=0.6471  Pois=0.6873  GOE=0.5275  GUE=0.3812
+    [0.50,0.75): n=27  obs=0.7941  Pois=0.5353  GOE=0.7224  GUE=0.7702
+    [0.75,1.00): n=24  obs=0.7059  Pois=0.4169  GOE=0.7533  GUE=0.9365
+    [1.00,1.25): n=24  obs=0.7059  Pois=0.3247  GOE=0.6540  GUE=0.8191
+    [1.25,1.50): n= 9  obs=0.2647  Pois=0.2528  GOE=0.4893  GUE=0.5521
+    [1.50,1.75): n= 4  obs=0.1176  Pois=0.1969  GOE=0.3208  GUE=0.2968
+    [1.75,2.00): n= 7  obs=0.2059  Pois=0.1534  GOE=0.1862  GUE=0.1297
+    [2.00,2.25): n= 4  obs=0.1176  Pois=0.1194  GOE=0.0962  GUE=0.0466
+    [2.25,2.50): n= 2  obs=0.0588  Pois=0.0930  GOE=0.0444  GUE=0.0139
+    [2.50,2.75): n= 0  obs=0.0000  Pois=0.0724  GOE=0.0184  GUE=0.0035
+    [2.75,3.00): n= 2  obs=0.0588  Pois=0.0564  GOE=0.0068  GUE=0.0007
+    >3.00: n=3
+  Sensitivity unfolding linear  : <r>=0.536427949 CI [0.496703756, 0.576729544]  KS(Pois/GOE/GUE)=0.188986/0.116207/0.167047
+  Sensitivity unfolding logpoly2: <r>=0.536437461 CI [0.496764792, 0.576786901]  KS(Pois/GOE/GUE)=0.193867/0.080079/0.129180
+
+==============================================================================
+SECTION 2. AUDIT OF ROUND-33 AFFINE BASELINE AND Delta_p^aff FORMULA
+==============================================================================
+Round-33 audit: 32/32 checks passed; all_pass=True.
+  [PASS] delta(W_no_run) equals round32 adopted value  (0.3980730046629834)
+  [PASS] p=5 Delta formula delta-Re(sigma1)  (diff=0.000e+00)
+  [PASS] p=5 winner accepted at N=24,32,40  (|s32-s40|=2.220e-16 maxres=4.648e-12)
+  [PASS] p=7 Delta formula delta-Re(sigma1)  (diff=0.000e+00)
+  [PASS] p=7 winner accepted at N=24,32,40  (|s32-s40|=1.443e-15 maxres=7.713e-14)
+  [PASS] p=11 Delta formula delta-Re(sigma1)  (diff=0.000e+00)
+  [PASS] p=11 winner accepted at N=24,32,40  (|s32-s40|=7.216e-16 maxres=3.142e-15)
+  [PASS] p=13 Delta formula delta-Re(sigma1)  (diff=0.000e+00)
+  [PASS] p=13 winner accepted at N=24,32,40  (|s32-s40|=8.327e-16 maxres=8.358e-15)
+  [PASS] round33 null control max |Delta_null| == 0  (max=0.000e+00)
+  [PASS] round33 null control max |lambda-1| < 1e-10  (max=7.333e-15)
+  [PASS] t_A^null=(-1,-1), t_C^null=(4,0)  ((-1, -1) (4, 0))
+  [PASS] block (1,1) coboundary t_w=(M_w-I)v0  ([7, 3])
+  [PASS] block (1,2) coboundary t_w=(M_w-I)v0  ([10, 6])
+  [PASS] block (2,1) coboundary t_w=(M_w-I)v0  ([15, 7])
+  [PASS] block (2,2) coboundary t_w=(M_w-I)v0  ([22, 14])
+  [PASS] delta_N(24) reproduces round33 JSON  (0.3980730046629831)
+  [PASS] delta_N(32) reproduces round33 JSON  (0.3980730046629832)
+  [PASS] delta_N(40) reproduces round33 JSON  (0.3980730046629830)
+  [PASS] p=5 main affine lift has no common fixed point  ([])
+  [PASS] p=5 null coboundary common fixed point = -v0 mod p  ([(4, 3)])
+  [PASS] p=5 nonzero dual character orbit is single orbit  (24/24)
+  [PASS] p=7 main affine lift has no common fixed point  ([])
+  [PASS] p=7 null coboundary common fixed point = -v0 mod p  ([(6, 5)])
+  [PASS] p=7 nonzero dual character orbit is single orbit  (48/48)
+  [PASS] p=11 main affine lift has no common fixed point  ([])
+  [PASS] p=11 null coboundary common fixed point = -v0 mod p  ([(10, 9)])
+  [PASS] p=11 nonzero dual character orbit is single orbit  (120/120)
+  [PASS] p=13 main affine lift has no common fixed point  ([])
+  [PASS] p=13 null coboundary common fixed point = -v0 mod p  ([(12, 11)])
+  [PASS] p=13 nonzero dual character orbit is single orbit  (168/168)
+  [PASS] literal fixed-xi twist fails null control (Delta_lit>0)  (range 0.004409..0.021261)
+
+==============================================================================
+SECTION 3. H4B -- AFFINE SUPER-APPROXIMATION GAPS p=17,19
+==============================================================================
+Operator: same gauge-covariant affine-twisted block operator as Round 33
+  (hat L_{s,xi} hat f)(x,xi_out) = sum_{m,n in {1,2}} D_{n,m}(x)^{-2s}
+      * exp(2*pi*i*(xi_in . t_w)/p) * hat f(F_{A^n C^m}(x), xi_in),
+      xi_in = M_w^{-T} xi_out; t_A=(1,0), t_C=(0,1).
+Discovery: N=8, Re in [0.00,0.40] step 0.01, Im in [0.00,10.00] step 0.05,
+      min|1-lambda| over top k=4 eigenvalues; local minima < 0.30 are Newton-refined.
+Refinement: top 4 roots per p independently at N in {24,32,40}; accepted iff
+      residual |lambda-1|<=1e-06 at all N and |s32-s40|<1e-06.
+
+
+p=17 exact algebra: main(A,C) fixed=[]; main(A,B,C) fixed=[];
+  null(A,C) fixed=[(16, 15)] (= -v0 mod p); |V_p\{0}|=288, single orbit=True (288/288);
+  span(t_w main)=F_p^2? True (rank 2); span(t_w null)=F_p^2? True (rank 2).
+p=17 discovery: 8241 scan points, 0 NaN, 92 local minima, 92 seeds, 24 unique N=8 roots (764.6 s).
+  Top N=8 roots by Re:
+    N8#1  Re=0.214457984  Im=7.985256385
+    N8#2  Re=0.214158818  Im=0.917312499
+    N8#3  Re=0.213815536  Im=6.490081388
+    N8#4  Re=0.211940167  Im=2.034275291
+    N8#5  Re=0.210112037  Im=4.655558688
+    N8#6  Re=0.208301247  Im=-0.000000000
+  rank Re(sigma1)       Im(sigma1)       Delta_p_aff    |s32-s40|   max res     acc 
+  1    +0.214489815488 +7.985051702873    0.183583189   8.921e-16   2.332e-14 YES 
+  2    +0.214158819724 +0.917312495441    0.183914185   1.333e-15   9.167e-15 YES 
+  3    +0.213775803228 +6.490032649865    0.184297201   6.689e-15   1.288e-14 YES 
+  4    +0.211940174463 +2.034275334520    0.186132830   1.299e-15   1.401e-14 YES 
+  WINNER p=17: sigma1^aff=0.214489815488+7.985051702873j  Delta_17^aff=0.183583189175
+            |s32-s40|=8.921e-16  max residual=2.332e-14  (accepted at N=24,32,40)
+  candidates with Re>winner rejected: 0; p=17 runtime 794.0 s
+
+p=19 exact algebra: main(A,C) fixed=[]; main(A,B,C) fixed=[];
+  null(A,C) fixed=[(18, 17)] (= -v0 mod p); |V_p\{0}|=360, single orbit=True (360/360);
+  span(t_w main)=F_p^2? True (rank 2); span(t_w null)=F_p^2? True (rank 2).
+p=19 discovery: 8241 scan points, 0 NaN, 29 local minima, 29 seeds, 19 unique N=8 roots (285.9 s).
+  Top N=8 roots by Re:
+    N8#1  Re=0.240354310  Im=0.512495286
+    N8#2  Re=0.232227957  Im=-0.000000000
+    N8#3  Re=0.224613279  Im=7.605256003
+    N8#4  Re=0.224309712  Im=6.641844176
+    N8#5  Re=0.223581302  Im=5.634236651
+    N8#6  Re=0.222855892  Im=8.632006074
+  rank Re(sigma1)       Im(sigma1)       Delta_p_aff    |s32-s40|   max res     acc 
+  1    +0.240354308915 +0.512495285752    0.157718696   7.468e-16   4.332e-15 YES 
+  2    +0.232227957228 -0.000000000000    0.165845047   4.277e-15   7.127e-15 YES 
+  3    +0.224550998813 +7.605148553370    0.173522006   8.921e-16   1.672e-14 YES 
+  4    +0.224287983448 +6.641800898698    0.173785021   1.814e-15   6.583e-15 YES 
+  WINNER p=19: sigma1^aff=0.240354308915+0.512495285752j  Delta_19^aff=0.157718695748
+            |s32-s40|=7.468e-16  max residual=4.332e-15  (accepted at N=24,32,40)
+  candidates with Re>winner rejected: 0; p=19 runtime 323.2 s
+
+H4B coboundary null control t_g=(M_g-I)v0, v0=(1, 2): t_A_null=(-1, -1), t_C_null=(4, 0).
+  delta(W_no_run, N=24) = 0.3980730046629831
+  delta(W_no_run, N=32) = 0.3980730046629832
+  delta(W_no_run, N=40) = 0.3980730046629830
+  p   N   s_null Re        s_null Im        |s_null-delta| |lam-1| at delta Delta_null  
+  17  24  +0.398073004663 +0.000000000000    0.000e+00    3.998e-15    0.000e+00
+  17  32  +0.398073004663 +0.000000000000    0.000e+00    4.002e-15    0.000e+00
+  17  40  +0.398073004663 +0.000000000000    0.000e+00    5.109e-15    0.000e+00
+  19  24  +0.398073004663 +0.000000000000    0.000e+00    3.331e-15    0.000e+00
+  19  32  +0.398073004663 +0.000000000000    0.000e+00    4.441e-15    0.000e+00
+  19  40  +0.398073004663 +0.000000000000    0.000e+00    5.107e-15    0.000e+00
+  => null control: max |Delta_null| = 0.000e+00, max |lambda-1| at delta = 5.109e-15
+     PASS (<1e-10): True
+  linear lift t=0 p=17 N=40: min|1-lambda| at delta_N = 3.997e-15
+  linear lift t=0 p=19 N=40: min|1-lambda| at delta_N = 3.779e-15
+
+H4B SUMMARY over p in {5,7,11,13,17,19}:
+  p   Re(sigma1)       Im(sigma1)       Delta_p^aff    Delta/delta  |s32-s40|   
+  5   +0.292266825041 +9.657515828925 0.105806179622  0.265795918    2.220e-16
+  7   +0.266944413027 +8.262808842995 0.131128591636  0.329408400    1.443e-15
+  11  +0.227011627148 +0.483890500504 0.171061377515  0.429723632    7.216e-16
+  13  +0.225968025534 +9.824461678133 0.172104979129  0.432345266    8.327e-16
+  17  +0.214489815488 +7.985051702873 0.183583189175  0.461179701    8.921e-16
+  19  +0.240354308915 +0.512495285752 0.157718695748  0.396205455    7.468e-16
+  min Delta_p^aff = 0.105806179622 at p=5; all positive: True
+  p in {17,19}: Delta_17^aff=0.183583189175, Delta_19^aff=0.157718695748; uniform floor over
+  tested primes = 0.105806179622 > 0 (finite primes, N<=40, Im<=10 box only).
+==============================================================================
+SECTION 4. FALSIFICATION VERDICTS
+==============================================================================
+H4A W_no_run_atlas_T100_band:
+  n_heights=16, <r>=0.560126 CI [0.443978, 0.685410]; nearest benchmark among Poisson/GOE/GUE = GOE (diff +0.029426)
+  CI excludes Poisson: True; CI excludes GOE: False; CI excludes GUE: False
+H4A W_no_run_T150_band:
+  n_heights=37, <r>=0.558580 CI [0.482143, 0.638130]; nearest benchmark among Poisson/GOE/GUE = GOE (diff +0.027880)
+  CI excludes Poisson: True; CI excludes GOE: False; CI excludes GUE: False
+H4A W_no_run_T150_extended_Re0.20:
+  n_heights=81, <r>=0.595268 CI [0.540904, 0.648794]; nearest benchmark among Poisson/GOE/GUE = GUE (diff +0.004332)
+  CI excludes Poisson: True; CI excludes GOE: True; CI excludes GUE: False
+H4A W_AC_atlas_T100_band:
+  n_heights=48, <r>=0.527162 CI [0.460337, 0.594809]; nearest benchmark among Poisson/GOE/GUE = GOE (diff +0.003538)
+  CI excludes Poisson: True; CI excludes GOE: False; CI excludes GUE: True
+H4A W_AC_T100_band_N128:
+  n_heights=137, <r>=0.535991 CI [0.496437, 0.576296]; nearest benchmark among Poisson/GOE/GUE = GOE (diff +0.005291)
+  CI excludes Poisson: True; CI excludes GOE: False; CI excludes GUE: True
+  Small-sample caveat: W_no_run leading band has far fewer than 80 stabilized
+  levels up to T=150; its 95% CIs are broad and cannot separate GOE from GUE.
+  W_AC T<=100 (N=128/160) has 137 stabilized levels; see report for interpretation.
+
+H4B affine gaps:
+  p=17: sigma1^aff=0.214489815488+7.985051702873j, Delta_17^aff=0.183583189175 > 0, |s32-s40|=8.92e-16 < 1e-6, residual max=2.33e-14 <= 1e-6
+  p=19: sigma1^aff=0.240354308915+0.512495285752j, Delta_19^aff=0.157718695748 > 0, |s32-s40|=7.47e-16 < 1e-6, residual max=4.33e-15 <= 1e-6
+  => all gaps p in {5,7,11,13,17,19} positive: True; minimum = 0.105806179622 at p=5.
+  => coboundary null control: max |Delta_null|=0.000e+00, max |lambda-1|=5.109e-15;
+     PASS (<1e-10): True
+  => caveat: finite primes {5,7,11,13,17,19}, N<=40, Im in [0,10] discovery box;
+     no theorem inf_p Delta_p^aff > 0.
+
+H4A completeness caveat: W_no_run reachable level count in the leading band is
+limited by the Chebyshev resolution (N ~ Im required: at N=128 the scan resolves
+T<=150; reaching 80 levels in Re>=0.25 requires T~450, N~500, and a direct scan
+far beyond this budget). The W_no_run RMT CI is correspondingly broad.
+Total runtime: 4293.9 s.
+Wrote /home/raver1975/newmath/experiments/round34_faure_rmt.json

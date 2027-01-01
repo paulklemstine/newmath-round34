@@ -1,0 +1,84 @@
+PASS - exists round34/baseline-audit.md 
+PASS - exists round34/lean-track1.md 
+PASS - exists round34/track2-genus34-schottky.md 
+PASS - exists round34/track3-leech-macwilliams.md 
+PASS - exists round34/track4-faure-rmt.md 
+PASS - exists round34/track5-cavity-qed-2d.md 
+PASS - exists experiments/round34_baseline_audit.py 
+PASS - exists experiments/output_round34_baseline_audit.txt 
+PASS - exists experiments/pythagorean_zeta_round34_genus34_schottky.py 
+PASS - exists experiments/output_round34_genus34_schottky.txt 
+PASS - exists experiments/pythagorean_zeta_round34_leech_macwilliams.py 
+PASS - exists experiments/output_round34_leech_macwilliams.txt 
+PASS - exists experiments/pythagorean_zeta_round34_faure_rmt.py 
+PASS - exists experiments/output_round34_faure_rmt.txt 
+PASS - exists experiments/round34_faure_rmt.json 
+PASS - exists experiments/round34_cavity_qed_2d_ldos.py 
+PASS - exists experiments/output_round34_cavity_qed_2d_ldos.txt 
+PASS - exists experiments/round34_cavity_qed_2d_ldos.json 
+PASS - exists lean/berggren-zeta/BerggrenZeta/BrandtHeckeCommutativity.lean 
+PASS - exists lean/berggren-zeta/BerggrenZeta/Gegenbauer24DTower.lean 
+PASS - exists lean/prove2me-bridge/Prove2meBridge/AffineCoboundaryInvariance.lean 
+
+=== TRACK 2: genus-4 Schottky / genus-3 Miyawaki ===
+PASS - g=1 nonzero differences = 0 
+PASS - g=2 nonzero differences = 0 
+PASS - g=3 nonzero differences = 0 
+PASS - extended g=3 125 matrices nonzero differences = 0 
+PASS - g=4 D4 difference 5,160,960 present 
+PASS - published ratios 1,-1,2,6,-12,40 matched and True 
+PASS - H2B 529920 and 37094400 present 
+
+=== TRACK 3: 24D Leech MacWilliams LP ===
+PASS - 20-point 24D grid parsed : 20
+PASS - F_LP24 >= F_Lambda24 at every grid point : 4.4951299999929084e-05
+PASS - eps_gap24 = F_LP24-F_Lambda24 to 1e-9 
+PASS - min margin = 4.49513e-5 : 4.4951299999929084e-05
+PASS - max primal-dual gap unnormalized 5.768e-17 < 1e-8 
+PASS - max primal-dual gap normalized 9.895e-15 < 1e-8 
+PASS - min (F_LP24-F_Lambda24) >=0 reported True 
+PASS - exact Fraction dual certificates violations=0 (two points) 
+PASS - exact bracket contains D(y_frac): True at both points 
+PASS - mean relative gaps 0.232689 vs 0.102133 
+
+=== TRACK 4: Faure RMT / affine p=17,19 ===
+PASS - W_no_run T150 <r>=0.558580 CI [0.482143,0.638130], B=10000 : (0.5585804140033424, 0.4821434880368218, 0.6381295437851101)
+PASS - W_AC T100 N128 <r>=0.535991 CI [0.496437,0.576296] : (0.5359909341983681, 0.49643713172659476, 0.5762963834191349)
+PASS - r benchmarks 0.386294,0.5307,0.5996 
+PASS - W_no_run >=80 levels False; W_AC True 
+PASS - H4B p=17 gap 0.183583189175 : 0.18358318917471314
+PASS - H4B p=19 gap 0.157718695748 : 0.15771869574835218
+PASS - H4B all p=5..19 positive, min 0.105806 at p=5 
+PASS - coboundary null max|Delta|=0 and |lambda-1|<=1e-10 : 5.108598634999385e-15
+PASS - Track4 output reports W_no_run at least 80 levels caveat 
+
+=== TRACK 5: 2D cavity QED / Kubo ===
+PASS - Track5 PASS Hermiticity (<1e-14)      : True 
+PASS - Track5 PASS anti-Hermitian part       : True 
+PASS - Track5 PASS Lindblad trace (<1e-14)  : True 
+PASS - Track5 PASS Kubo clean check (<1e-12): True 
+PASS - Track5 PASS spectral G vs LU (<1e-12): True 
+PASS - Track5 PASS flat null parity          : True 
+PASS - Track5 PASS spectral sum rule (<1e-3): True 
+PASS - H5A verdict MIXED and 3-aperture-specific not established 
+PASS - spatial focusing vs flat null: max |sigma|=23.894% 
+PASS - pole-spectrum effect flat_3ap vs flat_single: max |sigma|=0.005% 
+PASS - matched-single effect max sigma 2.038% and IPR 1.869% 
+
+=== LEAN DUAL BUILD / AXIOMS ===
+PASS - lean/berggren-zeta/BerggrenZeta/BrandtHeckeCommutativity.lean no forbidden tokens : []
+PASS - lean/berggren-zeta/BerggrenZeta/Gegenbauer24DTower.lean no forbidden tokens : []
+PASS - lean/prove2me-bridge/Prove2meBridge/AffineCoboundaryInvariance.lean no forbidden tokens : []
+PASS - berggren-zeta lake build exit0 : Build completed successfully (8051 jobs).
+PASS - berggren-zeta check_axioms exit0 : 'BerggrenZeta.Gegenbauer24DTower.cD_eight_eq_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS - berggren-zeta check_axioms no sorryAx/trustCompiler 
+PASS - berggren-zeta check_axioms standard axioms 
+PASS - prove2me-bridge lake build exit0 : Build completed successfully (8732 jobs).
+PASS - prove2me-bridge check_axioms exit0 : 'NewmathBridge.affine_conj_right_mod_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS - prove2me-bridge check_axioms no sorryAx/trustCompiler 
+PASS - prove2me-bridge check_axioms standard axioms 
+PASS - berggren-zeta has 24 BerggrenZeta modules : 24
+PASS - prove2me-bridge has 13 Prove2meBridge modules : 13
+PASS - ~/lean git status clean 
+
+SUMMARY: 72 passed, 0 failed

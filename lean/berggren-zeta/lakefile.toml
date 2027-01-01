@@ -1,0 +1,10 @@
+name = "berggren-zeta"
+defaultTargets = ["BerggrenZeta"]
+
+[[require]]
+name = "mathlib"
+path = "/home/raver1975/lean/Catalog/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "BerggrenZeta"
+globs = ["BerggrenZeta", "BerggrenZeta.+"]

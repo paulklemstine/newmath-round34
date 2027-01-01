@@ -1,0 +1,152 @@
+====================================================================================================
+ROUND 34 / TRACK 2: GENUS-4 SCHOTTKY FORM J8 AND GENUS-3 MIYAWAKI LIFT FROM LATTICE GRAM COUNTS
+====================================================================================================
+Python 3.12.3; numpy 2.5.2; fpylll True; sympy True
+Convention: for an even lattice L and a half-integral symmetric g x g matrix T,
+  r_L^{(g)}(T) = #{(v1,...,vg) in L^g : (v_i.v_j) = (2T)_{ij}}, the coefficient of q^T
+  in Theta_L^{(g)}(Omega) = sum_{(v_i)} exp(pi i tr(Gram(v) Omega)), q^T=exp(2pi i tr(T Omega)).
+Root-shell means all v_i are roots (v_i^2=2), so 2T has diagonal 2 and off-diagonal in {-2,-1,0,1,2}.
+/home/raver1975/lean is read-only and is never touched.
+
+====================================================================================================
+H2A: E8^2 vs D16+ IN GENERA 1,2,3,4
+====================================================================================================
+[H2A-1] Root systems (w=2v integer coordinates; exact dot products w.w'/4)
+  E8 roots = 240; E8^2 roots = 480; D16+ roots = 480
+  E8^3 roots = 720; D24+ roots = 1104; A24 roots = 600; D12^2 roots = 528
+[H2A-2] Genus-1 theta series: both are rank-16 even unimodular, so in M_8(SL2(Z))=C E4^2
+  E8^2 : q^1=480, q^2=61920;  D16+: q^1=480, q^2=61920
+  E4^2 : q^1=480, q^2=61920
+  Match: E8^2=True, D16+=True
+  D16+ q^2 breakdown: D16 shell2=29152 + spinor coset=32768 = 61920
+  Therefore theta_{E8^2}=theta_{D16+}=E4^2=1+480q+61920q^2+...
+
+[H2A-3] Genus 1 root-shell Gram matrices (2T = [2])
+  Gram | E8^2 r^(1) | D16+ r^(1) | difference
+  [[2]] | 480 | 480 | 0
+  g=1 tested=1, nonzero differences=0
+
+[H2A-4] Genus 2 root-shell Gram matrices (diag 2, off b in {-2,-1,0,1,2})
+  Gram | E8^2 r^(2) | D16+ r^(2) | difference
+  [[2, -2], [-2, 2]] | 480 | 480 | 0
+  [[2, -1], [-1, 2]] | 26880 | 26880 | 0
+  [[2, 0], [0, 2]] | 175680 | 175680 | 0
+  [[2, 1], [1, 2]] | 26880 | 26880 | 0
+  [[2, 2], [2, 2]] | 480 | 480 | 0
+  g=2 tested=5, nonzero differences=0
+
+[H2A-5] Genus 3 root-shell Gram matrices Gram=[[2,a,b],[a,2,c],[b,c,2]], (a,b,c) in {-1,0,1}^3
+  Gram | E8^2 r^(3) | D16+ r^(3) | difference
+  [[2, -1, -1], [-1, 2, -1], [-1, -1, 2]] | 26880 | 26880 | 0
+  [[2, -1, -1], [-1, 2, 0], [-1, 0, 2]] | 725760 | 725760 | 0
+  [[2, -1, -1], [-1, 2, 1], [-1, 1, 2]] | 725760 | 725760 | 0
+  [[2, -1, 0], [-1, 2, -1], [0, -1, 2]] | 725760 | 725760 | 0
+  [[2, -1, 0], [-1, 2, 0], [0, 0, 2]] | 8386560 | 8386560 | 0
+  [[2, -1, 0], [-1, 2, 1], [0, 1, 2]] | 725760 | 725760 | 0
+  [[2, -1, 1], [-1, 2, -1], [1, -1, 2]] | 725760 | 725760 | 0
+  [[2, -1, 1], [-1, 2, 0], [1, 0, 2]] | 725760 | 725760 | 0
+  [[2, -1, 1], [-1, 2, 1], [1, 1, 2]] | 26880 | 26880 | 0
+  [[2, 0, -1], [0, 2, -1], [-1, -1, 2]] | 725760 | 725760 | 0
+  [[2, 0, -1], [0, 2, 0], [-1, 0, 2]] | 8386560 | 8386560 | 0
+  [[2, 0, -1], [0, 2, 1], [-1, 1, 2]] | 725760 | 725760 | 0
+  [[2, 0, 0], [0, 2, -1], [0, -1, 2]] | 8386560 | 8386560 | 0
+  [[2, 0, 0], [0, 2, 0], [0, 0, 2]] | 47174400 | 47174400 | 0
+  [[2, 0, 0], [0, 2, 1], [0, 1, 2]] | 8386560 | 8386560 | 0
+  [[2, 0, 1], [0, 2, -1], [1, -1, 2]] | 725760 | 725760 | 0
+  [[2, 0, 1], [0, 2, 0], [1, 0, 2]] | 8386560 | 8386560 | 0
+  [[2, 0, 1], [0, 2, 1], [1, 1, 2]] | 725760 | 725760 | 0
+  [[2, 1, -1], [1, 2, -1], [-1, -1, 2]] | 725760 | 725760 | 0
+  [[2, 1, -1], [1, 2, 0], [-1, 0, 2]] | 725760 | 725760 | 0
+  [[2, 1, -1], [1, 2, 1], [-1, 1, 2]] | 26880 | 26880 | 0
+  [[2, 1, 0], [1, 2, -1], [0, -1, 2]] | 725760 | 725760 | 0
+  [[2, 1, 0], [1, 2, 0], [0, 0, 2]] | 8386560 | 8386560 | 0
+  [[2, 1, 0], [1, 2, 1], [0, 1, 2]] | 725760 | 725760 | 0
+  [[2, 1, 1], [1, 2, -1], [1, -1, 2]] | 26880 | 26880 | 0
+  [[2, 1, 1], [1, 2, 0], [1, 0, 2]] | 725760 | 725760 | 0
+  [[2, 1, 1], [1, 2, 1], [1, 1, 2]] | 725760 | 725760 | 0
+  g=3 (27 matrices above): nonzero differences=0
+  Extended g=3 test over all (a,b,c) in {-2,-1,0,1,2}^3: tested=125, nonzero differences=0
+  Selected genus-3 counts: A3/N0 Gram=[[2,1,1],[1,2,1],[1,1,2]] = 725760 (E8^2), 725760 (D16+); A1^3 Gram=2I3 = 47174400 (E8^2), 47174400 (D16+).
+  Dimension fact: S_8(Sp_2(Z))=S_8(Sp_4(Z))=S_8(Sp_6(Z))={0}; both weight-8 theta series have
+  constant term 1, so their difference is a weight-8 cusp form and therefore zero for g<=3.
+
+[H2A-6] Genus 4 root-shell Gram matrices and the Schottky form J8
+  Transitivity check (full count - fixed-first*480) on D4,A4: [(0, 0), (0, 0)]
+  Aut(lattice) transitivity on roots: E8^2 has W(E8)^2 x S2; D16+ contains W(D16).
+  Published J8 normalization: J8 = (1/5160960)(Theta_{E8^2}^{(4)} - Theta_{D16+}^{(4)}),
+  5160960 = 2^14 * 3^2 * 5 * 7 (Igusa; also a(D4(1/2))=1 in Clery-van der Geer's table).
+  Gram | r_E8^2^(4) | r_D16+^(4) | difference | diff/5160960 | published J8 coeff
+  D4 [[2, -1, 0, 0], [-1, 2, -1, -1], [0, -1, 2, 0], [0, -1, 0, 2]] | 7257600 | 2096640 | 5160960 | 1 | 1
+  D4 (+1 sign-conjugate) [[2, 1, 0, 0], [1, 2, 1, 1], [0, 1, 2, 0], [0, 1, 0, 2]] | 7257600 | 2096640 | 5160960 | 1 | 1
+  A4 [[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]] | 11612160 | 16773120 | -5160960 | -1 | -1
+  A3+A1 [[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, 0], [0, 0, 0, 2]] | 203212800 | 192890880 | 10321920 | 2 | 2
+  A2+A2 [[2, -1, 0, 0], [-1, 2, 0, 0], [0, 0, 2, -1], [0, 0, -1, 2]] | 399974400 | 369008640 | 30965760 | 6 | 6
+  A2+2A1 [[2, -1, 0, 0], [-1, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]] | 1799884800 | 1861816320 | -61931520 | -12 | -12
+  A1^4 [[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]] | 9064742400 | 8858304000 | 206438400 | 40 | 40
+  All published ratios matched: True
+  Leading coefficient at D4: difference = 5160960 = 2^14*3^2*5*7, nonzero, so J8 is nonzero.
+
+====================================================================================================
+H2B: GENUS-3 GRAM COUNTS ON 24D NIEMEIER LATTICES AND THE MIYAWAKI LIFT F12
+====================================================================================================
+[H2B-1] Root systems used (all rank 24 root systems; Leech has no roots)
+  E8^3: 720 roots; D24+: 1104 roots; A24: 600 roots; D12^2: 528 roots; Lambda24: 0 roots (shell 2 has 196560 vectors)
+  T (half-integral; upper triangular shown) | Gram=2T | E8^3 | D24+ | A24 | D12^2 | Lambda24
+  N0 [1 1 1;1 1 1] | [[2, 1, 1], [1, 2, 1], [1, 1, 2]] | 1088640 | 4177536 | 607200 | 401280 | 0
+  A2+A1 [1 1 1;0 0 1] | [[2, 1, 0], [1, 2, 0], [0, 0, 2]] | 22256640 | 81607680 | 12751200 | 8616960 | 0
+  I3 [1 1 1;0 0 0] | [[2, 0, 0], [0, 2, 0], [0, 0, 2]] | 219024000 | 781393536 | 127512000 | 87322752 | 0
+  A3 Cartan sign - | [[2, -1, 0], [-1, 2, -1], [0, -1, 2]] | 1088640 | 4177536 | 607200 | 401280 | 0
+  Note: the two A3-type Gram matrices (all +1 off-diagonal vs A3 Cartan) give identical counts.
+  Lambda24 coefficient is exactly 0 for every root-shell matrix because Leech is rootless.
+
+[H2B-2] Nagaoka-Takemori decomposition of Niemeier degree-3 theta series:
+  Theta_L^(3) = E4(3)^3 + c0(h) Y12^(3) + c1(h) X12^(3) + c2(h) F12^(3)
+  c0=24h-720, c1=48(h-30)^2, c2=24(h-30)(2h^2+48h+1571); Coxeter h:
+  {'E8^3': 30, 'D24+': 46, 'A24': 25, 'D12^2': 22, 'Lambda24': 0}
+  Solving exactly for (Y12,X12,F12) using E8^3,D24+,A24,D12^2 at each T:
+    N0 [1 1 1;1 1 1]: (Y12,X12,F12) = (1, 1, 1)
+    A2+A1 [1 1 1;0 0 1]: (Y12,X12,F12) = (7674, 84, 18)
+    I3 [1 1 1;0 0 0]: (Y12,X12,F12) = (114476, 1132, 164)
+  Published Miyawaki table: N0 -> (1,1,1); A2+A1 -> (7674,84,18); I3 -> (114476,1132,164).
+  Exact match with published (Y12,X12,F12): True
+
+[H2B-3] The genus-1-cancelling Niemeier combination
+  F = 15 Theta_{D24+}^{(3)} - 23 Theta_{E8^3}^{(3)} + 8 Theta_{Lambda24}^{(3)}
+  Genus-1 theta: 15(E4^3+384D) - 23 E4^3 + 8(E4^3-720D) = 0.
+  Using the decomposition: F = 529920 X12^(3) + 37094400 F12^(3) = 529920 (X12^(3) + 70 F12^(3)).
+  T | F(T) | F(T)/529920 | X12(T)+70*F12(T) from solve
+  N0 [1 1 1;1 1 1] | 37624320 | 71 | 71
+  A2+A1 [1 1 1;0 0 1] | 712212480 | 1344 | 1344
+  I3 [1 1 1;0 0 0] | 6683351040 | 12612 | 12612
+  Siegel operator: Phi(X12^(3)) = X12^(2) = chi12, Phi(F12^(3)) = 0, hence
+  Phi(F) = 529920 chi12, matching Round 32/33 genus-2 F = 529920 chi12 exactly.
+  The genus-3 cusp part is 37094400 F12^(3) = 529920*70 F12^(3); S12(Sp6(Z)) = C F12 is 1-dimensional
+  (Miyawaki lift of Delta with respect to the Duke-Imamoglu lift of phi20).
+
+[H2B-4] Exact Leech (Lambda24) genus-3 coefficients off the root shell (shell-2 vectors, norm^2=4)
+  Leech integer basis determinant det(B) = 68719476736 = 2^36 (scaled by 1/sqrt(8): covolume 1)
+  Leech shell-2 count = 196560; inner-product histogram = {-4: 1, -2: 4600, -1: 47104, 0: 93150, 1: 47104, 2: 4600, 4: 1}
+  Standard coordinates: |v|^2=4, v.w = (v_int.w_int)/8 in {0,+-1,+-2,+-4}.
+  Co0 is transitive on ordered pairs of shell-2 vectors with fixed inner product
+  (Conway-Sloane SPLAG; checked numerically below on random v2 and three v1 choices).
+  Gram | r_Lambda24^(3) | sample class | N(v3) per v2 | sample constancy mismatches
+  2N0 [[4, 2, 2], [2, 4, 2], [2, 2, 4]] | 805620816000 | 4600 | 891 | 0
+  2I3 [[4, 0, 0], [0, 4, 0], [0, 0, 4]] | 790314020496000 | 93150 | 43164 | 0
+  2(A2+A1) [[4, 2, 0], [2, 4, 0], [0, 0, 4]] | 45114765696000 | 4600 | 49896 | 0
+  These Leech values are nonzero; combined with the root-shell table above they show
+  that Lambda24 contributes 0 on root-type T but not on shell-2 T.
+
+====================================================================================================
+VERDICTS / FALSIFICATION CHECKS
+====================================================================================================
+H2A g<=3: 1+5+27=33 core matrices (and all 125 g=3 off in {-2..2}) have zero
+           E8^2-D16+ difference.  No bug flagged; S8(Sp_{2g}(Z))=0 for g<=3.
+H2A g=4: nonzero at D4: difference=5160960=2^14*3^2*5*7; ratios 1,-1,2,6,-12,40
+           match the published Schottky form table exactly.
+H2B:   counts on E8^3,D24+,A24,D12^2 recover the Nagaoka-Takemori/Miyawaki table
+           exactly; 15 D24+ - 23 E8^3 + 8 Lambda24 = 529920(X12+70 F12),
+           Phi = 529920 chi12 (genus 2), cusp part 37094400 F12 in S12(Sp6(Z)).
+
+====================================================================================================
+TOTAL RUNTIME: 27.01 s; output lines: 152
+====================================================================================================

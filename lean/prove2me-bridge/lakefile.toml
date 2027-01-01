@@ -1,0 +1,15 @@
+name = "prove2me-bridge"
+version = "0.1.0"
+defaultTargets = ["Prove2meBridge"]
+
+[[require]]
+name = "mathlib"
+path = "/home/raver1975/prove2me_workspace/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Definitions"
+globs = ["Definitions.+"]
+
+[[lean_lib]]
+name = "Prove2meBridge"
+globs = ["Prove2meBridge", "Prove2meBridge.+"]
